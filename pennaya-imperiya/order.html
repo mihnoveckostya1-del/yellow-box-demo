@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Ваш заказ</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./order.js"></script>
+  <meta name="bar-pages-demo" content="1">
+</head>
+<body>
+<aside class="pages-note" aria-label="Режим демонстрации"><div class="wrap"><span>Демонстрация. Тестовые заказы остаются в вашем браузере.</span><a href="./admin.html">Демо-панель</a></div></aside>
+  <header class="topbar"><div class="wrap top-inner"><a class="brand" href="./">Пенная империя</a><nav aria-label="Навигация"><a href="./">Вернуться в меню</a></nav></div></header>
+  <main class="wrap receipt-main">
+    <section class="paper receipt">
+      <h1 id="order-title">Ваш заказ</h1>
+      <p id="order-status" role="status">Загружаем заказ…</p>
+      <div id="order-details" hidden>
+        <p id="order-hint"></p>
+        <ul class="receipt-list" id="order-items"></ul>
+        <p id="order-comment" class="comment" hidden></p>
+        <div class="total-row"><strong>Итого</strong><strong id="order-total"></strong></div>
+        <div class="actions"><a class="button primary" href="./">Вернуться в меню</a><button class="button" type="button" id="copy-order">Скопировать ссылку</button><a class="button" href="./admin.html">Открыть демо-панель</a></div>
+        <p class="feedback" id="copy-result" role="status"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

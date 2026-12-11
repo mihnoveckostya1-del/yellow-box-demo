@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Панель бара</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./admin.js"></script>
+  <meta name="bar-pages-demo" content="1">
+</head>
+<body>
+<aside class="pages-note" aria-label="Режим демонстрации"><div class="wrap"><span>Демонстрация. Тестовые заказы остаются в вашем браузере.</span><a href="./admin.html">Демо-панель</a></div></aside>
+  <header class="topbar"><div class="wrap top-inner"><a class="brand" href="./">Пенная империя</a><nav aria-label="Навигация"><a href="./">Меню для гостей</a><button type="button" class="button tiny" id="logout" hidden>Выйти</button></nav></div></header>
+  <main class="wrap admin-main">
+    <h1>Панель бара</h1>
+    <p id="admin-feedback" class="feedback" role="status">Загружаем заказы…</p>
+    <section class="paper login" id="login-section" hidden>
+      <h2>Вход для сотрудников</h2>
+      <form id="login-form"><label>Пароль<input required type="password" name="password" autocomplete="current-password"></label><button class="button primary" type="submit">Войти</button></form>
+    </section>
+    <div id="dashboard" hidden>
+      <nav class="tabs" aria-label="Разделы панели">
+        <button class="filter" type="button" data-tab="orders" aria-pressed="true">Заказы</button>
+        <button class="filter" type="button" data-tab="catalog" aria-pressed="false">Меню</button>
+        <button class="filter" type="button" data-tab="site" aria-pressed="false">Настройки</button>
+      </nav>
+      <section data-panel="orders">
+        <div class="section-head"><h2>Заказы</h2><button class="button tiny" type="button" id="refresh">Обновить</button></div>
+        <div id="orders" class="admin-list"></div>
+      </section>
+      <section data-panel="catalog" hidden>
+        <div class="section-head"><h2>Позиции меню</h2><button class="button tiny primary" id="new-product" type="button">Добавить позицию</button></div>
+        <form class="paper editor fields" id="product-form" hidden>
+          <h3 id="product-title" class="wide">Новая позиция</h3>
+          <input type="hidden" name="productId">
+          <label>Название<input name="name" required maxlength="80"></label>
+          <label>Категория<select name="category"><option value="beer">Пиво</option><option value="snacks">Закуски</option><option value="soft">Безалкогольное</option></select></label>
+          <label>Порция<input name="size" required maxlength="30" placeholder="500 мл"></label>
+          <label>Цена, ₽<input name="price" type="number" min="1" max="100000" required></label>
+          <label class="wide">Описание<textarea name="description" rows="2" maxlength="240"></textarea></label>
+          <label class="check wide"><input name="active" type="checkbox" checked> Показывать в меню</label>
+          <div class="actions wide"><button class="button primary" type="submit">Сохранить позицию</button><button class="button" type="button" id="cancel-edit">Отмена</button></div>
+        </form>
+        <div id="admin-products" class="admin-list"></div>
+      </section>
+      <section data-panel="site" hidden>
+        <div class="section-head"><h2>Настройки сайта</h2></div>
+        <form class="paper editor fields" id="site-form">
+          <label>Название бара<input name="name" required maxlength="65"></label>
+          <label>Заголовок на сайте<input name="title" required maxlength="58"></label>
+          <label class="wide">Текст на первом экране<textarea name="description" maxlength="240" rows="3"></textarea></label>
+          <label>Адрес<input name="address" maxlength="160"></label>
+          <label>График<input name="hours" maxlength="160"></label>
+          <label>Телефон<input name="phone" type="tel" maxlength="30"></label>
+          <label class="check wide" hidden><input name="sampleMenu" type="checkbox" checked> Показывать пометку о тестовом меню</label>
+          <div class="wide"><button class="button primary" type="submit">Сохранить настройки</button></div>
+        </form>
+        <div class="paper editor guest-settings" hidden>
+          <h3>Ссылка для гостей</h3>
+          <p>Покажите ссылку гостю в зале. Она действует 6 часов. Новая ссылка закрывает доступ по прежней.</p>
+          <button class="button" id="guest-link" type="button">Создать ссылку</button>
+          <div id="guest-result" hidden><label>Ссылка на меню<input id="guest-url" readonly></label><div class="actions"><button type="button" class="button tiny" id="copy-guest">Скопировать</button><a id="open-guest" target="_blank" rel="noopener noreferrer">Открыть меню</a></div></div>
+          <p id="guest-feedback" class="feedback" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

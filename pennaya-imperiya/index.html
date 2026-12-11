@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Пенная империя · Меню</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./menu.js"></script>
+  <meta name="bar-pages-demo" content="1">
+</head>
+<body>
+<aside class="pages-note" aria-label="Режим демонстрации"><div class="wrap"><span>Демонстрация. Тестовые заказы остаются в вашем браузере.</span><a href="./admin.html">Демо-панель</a></div></aside>
+  <a class="skip" href="#menu">Перейти к меню</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" data-brand>Пенная империя</a>
+      <nav aria-label="Навигация">
+        <a href="#menu">Меню</a>
+        <a class="orders-link" id="latest" hidden>Мой заказ</a>
+        <button class="button tiny primary" id="cart-open" hidden>Корзина <span id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="site-title">Пенная империя</h1>
+          <p id="site-description">Посмотрите меню, соберите заказ и попробуйте демо-панель.</p>
+          <a class="button primary" href="#menu">Смотреть меню <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap menu-section" id="menu" aria-labelledby="menu-title">
+      <div class="section-head">
+        <h2 id="menu-title">Напитки и закуски</h2>
+        <p class="demo-label" id="demo-label" hidden>Демо · товары и цены для примера</p>
+      </div>
+      <div class="notice" id="visit-status" hidden></div>
+      <div class="filters" id="filters" aria-label="Категории меню"></div>
+      <div id="products" class="menu-grid"><p role="status">Загружаем меню…</p></div>
+      <p class="sr" id="announcement" role="status"></p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <div><strong data-brand>Пенная империя</strong><p id="site-details" hidden></p></div>
+      <div><a id="site-phone" hidden></a><a id="site-map" href="https://2gis.ru/ru_sakha_republic_aldansky_district_d/geo/70000001041346825" rel="noopener noreferrer" target="_blank">Карточка в 2ГИС</a></div>
+    </div>
+  </footer>
+  <dialog id="cart" class="cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Ваш заказ</h2><button class="button tiny" id="cart-close" aria-label="Закрыть корзину">×</button></div>
+    <div id="cart-items"></div>
+    <form id="checkout" hidden>
+      <label for="comment">Комментарий <span class="muted">по желанию</span></label>
+      <textarea id="comment" rows="3" maxlength="400" placeholder="Например, соус подайте отдельно"></textarea>
+      <div class="total-row"><strong>Итого</strong><strong id="cart-total"></strong></div>
+      <p class="feedback" id="checkout-feedback" role="status"></p>
+      <button class="button primary wide" type="submit">Сделать тестовый заказ</button>
+    </form>
+  </dialog>
+</body>
+</html>
